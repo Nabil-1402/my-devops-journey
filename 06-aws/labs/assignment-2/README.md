@@ -38,7 +38,7 @@ This shows the initial failure while the web servers or target health checks wer
 
 This captures the first target group state, when neither instance was passing its health check.
 
-![Both EC2 targets unhealthy](screenshots/Screenshot%202026-12-10%20at%2017.22.45.pngg)
+![Both EC2 targets unhealthy](screenshots/Screenshot%202026-12-10%20at%2017.22.45.png)
 
 ### 3. Target group: both instances healthy
 
