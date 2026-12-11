@@ -1,91 +1,98 @@
-# Lab: [VPC & Networking]
+# VPC and Networking Lab
 
 ## Objective
 
-Create a custom VPC with one public and one private subnet, set up the correct routing for internet access, and deploy EC2 instances across them.
+Build a custom AWS VPC with a public and a private subnet. Configure internet access for each subnet through the appropriate gateway, deploy an EC2 instance in each subnet, and use security groups to control traffic.
 
-Tasks
+## Architecture
 
-1. Create the VPC
+![Architecture Diagram](screenshots/AWS%20VPC%20public-private%20network%20architecture.png)
 
+## AWS components
 
+- 1 custom VPC
+- 1 public subnet
+- 1 private subnet
+- 1 Internet Gateway
+- 1 NAT Gateway and Elastic IP
+- 1 public route table
+- 1 private route table
+- 1 public EC2 instance
+- 1 private EC2 instance
+- Security groups for both instances
 
+## Build summary
 
+1. Created a custom VPC using the `10.0.0.0/16` CIDR block.
+2. Created one public subnet and one private subnet.
+3. Attached an Internet Gateway to the VPC.
+4. Created an Elastic IP and used it for a NAT Gateway in the public subnet.
+5. Configured the public route table to send internet-bound traffic (`0.0.0.0/0`) through the Internet Gateway.
+6. Configured the private route table to send internet-bound traffic (`0.0.0.0/0`) through the NAT Gateway.
+7. Launched a public EC2 instance with a public IP address.
+8. Launched a private EC2 instance without a public IP address.
+9. Configured the security groups to restrict access to the instances.
 
-Custom VPC (e.g. 10.0.0.0/16)
-
-
-
-One public subnet
-
-
-
-One private subnet
-
-2. Internet Access
-
-
-
-
-
-Create and attach an Internet Gateway
-
-
-
-Create an Elastic IP
-
-
-
-Create a NAT Gateway in the public subnet
-
-3. Route Tables
+## Screenshots
 
 
 
+### VPC and subnets
 
+![VPC showing the public and private subnets](screenshots/Screenshot%202026-12-10%20at%2012.39.55.png)
 
-Public route table → default route via IGW
+### Internet and NAT Gateways
 
+![Internet Gateway and NAT Gateway configuration](screenshots/Screenshot%202026-12-10%20at%2012.39.04.png)
+(screenshots/Screenshot 2026-12-10%20at%2012.39.25.png)
 
+### Route tables
 
-Private route table → default route via NAT Gateway
+![Public and private route table configuration](screenshots/Screenshot%202026-12-10%20at%2012.38.12.png)
+![Route table for public subnet](screenshots/Screenshot%202026-12-10%20at%2012.38.26.png)
+![Route table for private subnet](screenshots/Screenshot%202026-12-10%20at%2012.38.34.png)
 
-4. EC2 Instances
+### EC2 instances
 
+![Public and private EC2 instances](screenshots/Screenshot%202026-12-10%20at%2012.36.50.png)
 
+### Security groups
 
+![Inbound security-group rules for the EC2 instances](screenshots/Screenshot%202026-12-10%20at%2012.37.10.png)
 
+## Challenges and troubleshooting
 
-Public EC2: launch in public subnet with public IP
+One challenge was adding inbound security-group rules after launching the EC2 instances. I had not applied the rules during launch, and I initially couldn’t find where to change them.
 
+I learned that I could update them from the instance details: open the instance, select the **Security** tab, choose its security group, open **Inbound rules**, and edit the rules there.
 
+I also wanted the private instance to accept traffic only from the public instance. I tried changing the source type of an existing rule, but that option wasn’t available. I deleted the rule and created a new one with the public instance’s security group as the source.
 
-Private EC2: launch in private subnet without public IP
+## What I learned
 
-5. Security
+- How public and private subnets use different routes for internet access.
+- How an Internet Gateway and NAT Gateway serve different purposes.
+- How to update security-group rules after an EC2 instance has been launched.
+- How to use a security-group reference to allow traffic from a specific instance group.
+- How VPC networking components work together to control connectivity.
 
+## Key security rules
 
+| Resource | Inbound access |
+|---|---|
+| Public EC2 security group | SSH and HTTP from my IP address |
+| Private EC2 security group | Internal traffic from the public EC2 security group |
 
+## Important note
 
+A NAT Gateway allows instances in a private subnet to initiate outbound internet connections. It does not allow unsolicited inbound internet connections to those instances.
 
-Public EC2 SG: allow SSH/HTTP only from your IP
+## Resources created
 
-
-
-Private EC2 SG: allow only internal access (e.g. from public EC2 or Bastion host)
-
-
-## Output
-
-I created a VPC with 2 subnets (one private and one public), attachig a NAT gateway and internet gateway creating two EC2 instances and editing their inbound rules for security
-## Challenges
-
-One issue I faced was adding the security rules on the inbound side. When I first made my instances I forgot to apply these rules so I had to figure out a way to edit the rules after creation. I searched online how to do that as there was no obvious way to do so at first. The fix was to go to instances -> click instance -> security tab -> click launch wizard SG group -> inbound tab -> edit rules.
-
-When I tried changing the private instance to only allow traffic from the public instance I ran into the problem of trying to change the source type of an existing rule. I had to delete the rule and recreate it to allow the source to be from the public instance SG.
-
-## What I Learned
-
-This assignment taught me how to set up a VPC with subnets and other components to allow secure traffic to flow between each component.
-
-
+- Custom VPC
+- Public and private subnets
+- Internet Gateway
+- NAT Gateway with Elastic IP
+- Public and private route tables
+- Public and private EC2 instances
+- Security groups for controlled access
