@@ -13,7 +13,7 @@ A hands-on AWS networking lab deploying two EC2 web servers behind an Applicatio
 
 ## Architecture
 
-
+![Architecture diagram](screenshots/Multi-AZ%20AWS%20Application%20Load%20Balancer%20Lab.png)
 
 ## Build summary
 
